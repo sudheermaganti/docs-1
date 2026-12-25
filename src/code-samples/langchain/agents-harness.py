@@ -153,10 +153,15 @@ def search(query: str) -> str:
     """Search for a query and return a short summary."""
     return f"Search results for: {query}"
 
+@tool
+def write_file(path: str, content: str) -> str:
+    """Write content to a file at the given path."""
+    return f"Saved {len(content)} characters to {path}"
+
 
 agent = create_agent(
     model="anthropic:claude-sonnet-4-6",
-    tools=[search],
+    tools=[search, write_file],
     middleware=[HumanInTheLoopMiddleware(interrupt_on={"write_file": True})],
 )
 # :snippet-end:
